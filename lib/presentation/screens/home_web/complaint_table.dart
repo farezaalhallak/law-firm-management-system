@@ -66,6 +66,11 @@ class _ComplaintTableState extends State<ComplaintTable> {
     final isLight = widget.cardColor.computeLuminance() > 0.5;
     final textColor = isLight ? Colors.black : Colors.white;
 
+    // أخذ آخر 3 شكاوى فقط
+    final recentComplaints = complaints.length <= 3
+        ? complaints
+        : complaints.sublist(complaints.length - 3);
+
     return Container(
       decoration: BoxDecoration(
         color: widget.cardColor,
@@ -103,7 +108,7 @@ class _ComplaintTableState extends State<ComplaintTable> {
                 DataColumn(label: Text('Date')),
                 DataColumn(label: Text('Status')),
               ],
-              rows: complaints.map((complaint) {
+              rows: recentComplaints.map((complaint) {
                 return DataRow(
                   cells: [
                     DataCell(Text(complaint.userName)),
@@ -114,7 +119,7 @@ class _ComplaintTableState extends State<ComplaintTable> {
                     )),
                     DataCell(
                       Text(
-                        formatDate(complaint.date), // 🔥 صار مثل Consultation
+                        formatDate(complaint.date),
                       ),
                     ),
                     DataCell(_buildStatusChip(complaint.status)),

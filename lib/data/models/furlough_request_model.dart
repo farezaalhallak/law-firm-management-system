@@ -7,7 +7,7 @@ class FurloughRequestModel {
     required this.status,
     required this.covetByType,
     required this.covetById,
-
+    required this.userName,
 
   });
 
@@ -18,6 +18,7 @@ class FurloughRequestModel {
   final String status;
   final String covetByType;
   final int covetById;
+  final String userName;
 
   factory FurloughRequestModel.fromJson(Map<String, dynamic> json) {
     return FurloughRequestModel(
@@ -28,6 +29,7 @@ class FurloughRequestModel {
       status: json["status"] ?? "",
       covetByType: json["covet_by_type"] ?? "",
       covetById: json["covet_by_id"] ?? 0,
+      userName: json['covet_by']['user']['name'] ?? 'Unknown',
 
 
     );

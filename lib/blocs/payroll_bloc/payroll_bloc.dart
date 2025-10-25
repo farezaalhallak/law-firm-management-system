@@ -31,7 +31,18 @@ class PayrollBloc extends Bloc<PayrollEvent, PayrollState> {
         emit(PayrollListLoaded(list: allPayrolls));
       } catch (e) {
         emit(PayrollFail(errMsg: e.toString()));
-      }
-    });
-  }
+      } });
+      on<DeletePayrollEvent>((event, emit) async {
+        emit(PayrollLoading());
+        try {
+          String result =  await  PayrollServices().deletePayroll(event.payrollId);
+          emit( PayrollSuccess(successMsg:  result));
+        } catch (e) {
+          emit(PayrollFail(errMsg: e.toString()));
+        }
+    }
+        );
 }
+}
+
+

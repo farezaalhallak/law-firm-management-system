@@ -67,6 +67,7 @@ class _UpdateFurloughCauseScreenState
                   endDate: widget.furlough.endDate,
                   covetByType: widget.furlough.covetByType,
                   covetById: widget.furlough.covetById,
+                  userName: widget.furlough.userName,
                 ),
               );
             } else if (state is FurloughRequestsFail) {

@@ -1,5 +1,4 @@
 import 'package:meta/meta.dart';
-
 import '../../data/models/case_type_percentages_model.dart';
 
 @immutable

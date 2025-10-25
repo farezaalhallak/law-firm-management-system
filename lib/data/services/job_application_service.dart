@@ -6,13 +6,14 @@ import 'package:http_parser/http_parser.dart';
 import '../../constant.dart';
 import '../models/job_application_model.dart';
 
-
 class JobApplicationServices {
+  // ترويسة الطلبات الأساسية مع توكن المصادقة
   final Map<String, String> baseHeaders = {
     'Accept': 'application/json',
     'Authorization': 'Bearer $myToken',
   };
 
+  // جلب جميع طلبات التوظيف الخاصة بإعلان توظيف معين
   Future<List> getJobApplications(int hiringReq) async {
     try {
       var url = Uri.parse('${myUrl}job-applications/by-hiring/$hiringReq');
@@ -43,6 +44,8 @@ class JobApplicationServices {
       return [];
     }
   }
+
+  // جلب جميع طلبات التوظيف الخاصة بالمستخدم الحالي
   Future<List> getMyJobApplications() async {
     try {
       var url = Uri.parse('${myUrl}job-applications/');
@@ -69,13 +72,15 @@ class JobApplicationServices {
         return [];
       }
     } catch (e) {
-      print('Error in getJobApplications: $e');
+      print('Error in getMyJobApplications: $e');
       return [];
     }
   }
+
+  // جلب طلب توظيف محدد بحسب معرفه
   Future<JobApplicationModel> getJobApplicationById(int jobApplicationId) async {
     try {
-      var url = Uri.parse('${myUrl}job-applications/$jobApplicationId'); // عدّل المسار إذا لزم
+      var url = Uri.parse('${myUrl}job-applications/$jobApplicationId');
       http.Response response;
 
       if (kIsWeb) {
@@ -96,20 +101,20 @@ class JobApplicationServices {
       if (response.statusCode == 200 && jsonResponse['status'] == 'success') {
         return JobApplicationModel.fromJson(jsonResponse['data']);
       } else {
-        throw Exception('failed: ${jsonResponse['message']}');
+        throw Exception('Failed: ${jsonResponse['message']}');
       }
     } catch (e) {
       throw Exception('Error in getJobApplicationById: $e');
     }
   }
 
+  // إضافة طلب توظيف جديد مع رفع السيرة الذاتية
   Future<String> addJobApplication(int hiringReqId, File cv) async {
     try {
       var request = http.MultipartRequest(
         'POST',
         Uri.parse('${myUrl}job-applications/$hiringReqId'),
       );
-
 
       request.files.add(
         await http.MultipartFile.fromPath(
@@ -130,21 +135,18 @@ class JobApplicationServices {
       if (response.statusCode == 200 && jsonResponse['status'] == 'success') {
         return jsonResponse['message'];
       } else {
-        return 'failed: ${jsonResponse['message']}';
+        return 'Failed: ${jsonResponse['message']}';
       }
     } catch (e) {
       return 'Error in addJobApplication: $e';
     }
   }
 
-
+  // تحديث حالة طلب التوظيف
   Future<String> updateJobApplication(int jobApplicationId, String status) async {
     try {
       var url = Uri.parse('${myUrl}job-applications/update-status/$jobApplicationId');
-      var body = {
-        'status': status,
-      };
-
+      var body = {'status': status};
       http.Response response;
 
       if (kIsWeb) {
@@ -157,7 +159,7 @@ class JobApplicationServices {
         var streamedResponse = await request.send();
         response = await http.Response.fromStream(streamedResponse);
       } else {
-        var request = http.MultipartRequest('POST', url); // إذا API يقبل POST لتحديث
+        var request = http.MultipartRequest('POST', url);
         request.fields.addAll(body);
         request.headers.addAll(baseHeaders);
         var streamedResponse = await request.send();
@@ -170,12 +172,10 @@ class JobApplicationServices {
       if (response.statusCode == 200 && jsonResponse['status'] == 'success') {
         return jsonResponse['message'];
       } else {
-        return 'failed: ${jsonResponse['message']}';
+        return 'Failed: ${jsonResponse['message']}';
       }
     } catch (e) {
       return 'Error in updateJobApplication: $e';
     }
   }
-
-
 }

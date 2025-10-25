@@ -74,7 +74,7 @@ class _ComplaintDetailsScreenState extends State<ComplaintDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.lightBlue.shade50,
+      backgroundColor: AppColors.scaffold,
       appBar: const CustomActionAppBar(title: 'Complaint Details'),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),

@@ -32,7 +32,8 @@ class CaseTypePercentagesScreen extends StatelessWidget {
 
             final topThree = hasNonZero
                 ? (data
-              ..sort((a, b) => b.percentage.compareTo(a.percentage)))
+              ..sort((a, b) =>
+                  b.percentage.compareTo(a.percentage)))
                 .where((e) => e.percentage > 0)
                 .take(3)
                 .toList()
@@ -44,7 +45,9 @@ class CaseTypePercentagesScreen extends StatelessWidget {
                 ? topThree.asMap().entries.map((entry) {
               final index = entry.key;
               final item = entry.value;
-              final name = item.type.isNotEmpty ? item.type : 'Unknown';
+              final name = item.type.isNotEmpty
+                  ? item.type.first.name
+                  : 'Unknown';
 
               return PieChartSectionData(
                 color: colors[index % colors.length],
@@ -80,7 +83,8 @@ class CaseTypePercentagesScreen extends StatelessWidget {
                   children: [
                     const Text(
                       'Case Type Percentages',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      style:
+                      TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 5),
                     SizedBox(
@@ -97,16 +101,20 @@ class CaseTypePercentagesScreen extends StatelessWidget {
                     if (hasNonZero && topThree.isNotEmpty) ...[
                       const Text(
                         'Top 3 Types:',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 14),
                       ),
                       const SizedBox(height: 10),
                       Wrap(
                         spacing: 12,
                         runSpacing: 8,
-                        children: topThree.asMap().entries.map((entry) {
+                        children:
+                        topThree.asMap().entries.map((entry) {
                           final index = entry.key;
                           final item = entry.value;
-                          final name = item.type.isNotEmpty ? item.type : 'Unknown';
+                          final name = item.type.isNotEmpty
+                              ? item.type.first.name
+                              : 'Unknown';
 
                           return LegendItem(
                             color: colors[index % colors.length],

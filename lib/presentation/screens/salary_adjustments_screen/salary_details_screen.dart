@@ -99,8 +99,7 @@ class _SalaryAdjustmentsDetailsScreenState extends State<SalaryAdjustmentsDetail
                         ),
                       ),
                       const SizedBox(height: 24),
-                      _buildInfoRow('ID', adjustment.id.toString()),
-                      Divider(color: Colors.deepPurple.shade100, thickness: 1.5),
+
                       _buildInfoRow('Type', adjustment.type),
                       Divider(color: Colors.deepPurple.shade100, thickness: 1.5),
                       _buildInfoRow('Amount', adjustment.amount.toString(), valueColor: AppColors.darkBlue),

@@ -3,19 +3,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fl_chart/fl_chart.dart';
 
 import '../../../blocs/session_points_bloc/session_points_bloc.dart';
+import '../../../responsive.dart';
+import '../../../themes.dart';
 
 class SessionPointsChart extends StatelessWidget {
   const SessionPointsChart({super.key, required this.issueId});
   final int issueId;
+
   @override
   Widget build(BuildContext context) {
     context.read<SessionPointsBloc>().add(
-          GetAllPointByIssueId(
-            issueId: issueId,
-          ),
+          GetAllPointByIssueId(issueId: issueId),
         );
 
-    return Padding(
+    return Container(
       padding: const EdgeInsets.all(16.0),
       child: BlocBuilder<SessionPointsBloc, SessionPointsState>(
         builder: (context, state) {
@@ -32,21 +33,25 @@ class SessionPointsChart extends StatelessWidget {
 
             final hasNonZero = data.any((item) => item.percentage > 0);
 
-            final topThree = hasNonZero
+            final sortedData = hasNonZero
                 ? (data..sort((a, b) => b.percentage.compareTo(a.percentage)))
                     .where((e) => e.percentage > 0)
-                    .take(3)
                     .toList()
                 : [];
 
-            final colors = [Colors.blue, Colors.orange, Colors.green];
+            final colors = [
+              Colors.blue,
+              Colors.orange,
+              Colors.green,
+              Colors.purple,
+              Colors.red
+            ];
 
+            // Pie sections
             final sections = hasNonZero
-                ? topThree.asMap().entries.map((entry) {
+                ? sortedData.asMap().entries.map((entry) {
                     final index = entry.key;
                     final item = entry.value;
-                    final name =
-                        (item.type.isNotEmpty) ? item.type[0].name : 'Unknown';
 
                     return PieChartSectionData(
                       color: colors[index % colors.length],
@@ -76,52 +81,57 @@ class SessionPointsChart extends StatelessWidget {
 
             return LayoutBuilder(
               builder: (context, constraints) {
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const Text(
-                      'Points Percentage',
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 5),
-                    SizedBox(
-                      height: constraints.maxHeight * 0.6,
-                      child: PieChart(
-                        PieChartData(
-                          sections: sections,
-                          sectionsSpace: 2,
-                          centerSpaceRadius: 40,
+                return SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Points Percentage',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: getCurrentTheme()['NormalText'],
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    if (hasNonZero && topThree.isNotEmpty) ...[
-                      const Text(
-                        'Top 3 Lawyers:',
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 14),
+                      Container(
+                        margin: const EdgeInsets.symmetric(vertical: 40),
+                        height: constraints.maxHeight * 0.4,
+                        child: PieChart(
+                          PieChartData(
+                            sections: sections,
+                            sectionsSpace: 2,
+                            centerSpaceRadius: 40,
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 12,
-                        runSpacing: 8,
-                        children: topThree.asMap().entries.map((entry) {
-                          final index = entry.key;
-                          final item = entry.value;
-                          final name = (item.type.isNotEmpty)
-                              ? item.type[0].name
-                              : 'Unknown';
-
-                          return LegendItem(
-                            color: colors[index % colors.length],
-                            text: name,
-                          );
-                        }).toList(),
-                      ),
-                    ]
-                  ],
+                      const SizedBox(height: 20),
+                      if (hasNonZero && sortedData.isNotEmpty) ...[
+                        Text(
+                          'All Lawyers:',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            color: getCurrentTheme()['NormalText'],
+                          ),
+                        ),
+                        Column(
+                          children: sortedData.asMap().entries.map((entry) {
+                            final index = entry.key;
+                            final item = entry.value;
+                            return Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 6.0),
+                              child: LegendItem(
+                                color: colors[index % colors.length],
+                                text:
+                                    "${item.lawyerName} • Points: ${item.sessionPoints} • Amount: ${item.amount}",
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ],
+                    ],
+                  ),
                 );
               },
             );
@@ -146,17 +156,24 @@ class LegendItem extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 14,
-          height: 14,
+          width: s14,
+          height: s14,
           decoration: BoxDecoration(
             color: color,
             shape: BoxShape.circle,
           ),
         ),
-        const SizedBox(width: 8),
-        Text(
-          text,
-          style: const TextStyle(fontSize: 14),
+        SizedBox(width: s8),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: s14,
+              color: getCurrentTheme()['NormalText'],
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );

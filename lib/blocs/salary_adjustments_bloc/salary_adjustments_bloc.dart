@@ -63,4 +63,3 @@ class SalaryAdjustmentsBloc extends Bloc<SalaryAdjustmentsEvent, SalaryAdjustmen
   }
 }
 
-

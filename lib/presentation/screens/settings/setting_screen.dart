@@ -153,29 +153,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
             ),
             const SizedBox(height: 24),
-            _buildSectionTitle(tr('security')), // "الأمان"
-            _buildCard(
-              icon: Icons.security,
-              title: tr('two_factor_authentication'),
-              trailing: Switch(
-                value: is2FAEnabled,
-                onChanged: (val) {
-                  setState(() {
-                    is2FAEnabled = val;
-                  });
-                },
-              ),
-            ),
-            _buildCard(
-              icon: Icons.phonelink_lock,
-              title: tr('manage_active_sessions'),
-              onTap: () {},
-            ),
-            _buildCard(
-              icon: Icons.folder_shared,
-              title: tr('folder_access_permissions'),
-              onTap: () {},
-            ),
+
+
+
           ],
         ),
       ),

@@ -23,6 +23,7 @@ import '../lawyer_screens/lawyer_issues_screens/lawyer_issues_list_screen.dart';
 import '../lawyer_screens/lawyer_sessions_screen.dart/lawyer_sessions_screen.dart';
 import '../legal_books_screen/logal_book_list.dart';
 import '../legal_news_screen/list_legal_news_screen.dart';
+import '../report_screen/report_lawyer.dart';
 
 class LawyerHomeScreen extends StatelessWidget {
   const LawyerHomeScreen({super.key});
@@ -158,6 +159,19 @@ class LawyerHomeScreen extends StatelessWidget {
                 create: (context) => LegalNewsBloc(),
                 child: const ListLegalNewsScreen(),
               ),
+            ),
+          );
+        },
+      },
+
+      {
+        'title': 'Report',
+        'icon':  Icons.report,
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const ReportLawyerScreen(),
             ),
           );
         },

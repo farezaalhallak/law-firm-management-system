@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:law/presentation/screens/pyroll_screen/all_payroll_screen.dart';
+import '../../../blocs/expenses_bloc/expenses_bloc.dart';
 import '../../../blocs/legal_books_bloc/legal_books_bloc.dart';
 import '../../../blocs/legal_news_bloc/legal_news_bloc.dart';
 import '../../../blocs/payroll_bloc/payroll_bloc.dart';
@@ -9,10 +10,12 @@ import '../../../blocs/user_bloc/user_bloc.dart';
 import '../../widgets/section_card.dart';
 import '../../widgets/user_list.dart';
 import '../all_users_list.dart';
+import '../expenses_screen/expenses_list_screen.dart';
 import '../legal_books_screen/logal_book_list.dart';
 import '../legal_news_screen/list_legal_news_screen.dart';
 import '../report_screen/report_financial_screen.dart';
 import '../report_screen/report_invoices_screen.dart';
+import '../report_screen/report_salaries.dart';
 import '../settings/setting_screen.dart';
 import '../../widgets/custom_home_appbar.dart';
 
@@ -54,30 +57,8 @@ class AccountanHomeScreen extends StatelessWidget {
     );
     },
       },
-      {
-        'title': 'Verify Salary Delivery',
-        'icon': Icons.verified_user,
-        'onTap': () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const SettingsScreen(),
-            ),
-          );
-        },
-      },
-      {
-        'title': 'Salary Delivery Schedule',
-        'icon': Icons.schedule,
-        'onTap': () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const SettingsScreen(),
-            ),
-          );
-        },
-      },
+
+
 
       {
         'title': 'Library',
@@ -141,7 +122,22 @@ class AccountanHomeScreen extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => const ReportFinancialScreen (),
+              builder: (_) => const ReportSalariesScreen (),
+            ),
+          );
+        },
+      },
+      {
+        'title': 'Expenses',
+        'icon': Icons.attach_money_outlined,
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => BlocProvider(
+                create: (context) => ExpenseBloc(),
+                child: const ListExpensesScreen(),
+              ),
             ),
           );
         },

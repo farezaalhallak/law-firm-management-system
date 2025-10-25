@@ -6,6 +6,8 @@ class InterviewModel {
   final String result;
   final DateTime date;
   final String? note;
+  final String userName;
+
 
   InterviewModel({
     required this.id,
@@ -16,6 +18,7 @@ class InterviewModel {
     required this.result,
     required this.date,
     this.note,
+    required this.userName,
   });
   factory InterviewModel.fromJson(Map<String, dynamic> data) {
     return InterviewModel(
@@ -28,6 +31,7 @@ class InterviewModel {
           ? DateTime.parse(data['date'])
           : DateTime.now(),
       note: data['note'],
+      userName: data['job_application']['user']['name'] ?? 'Unknown',
     );
   }
 }

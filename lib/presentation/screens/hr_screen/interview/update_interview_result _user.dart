@@ -70,7 +70,7 @@ class _UpdateInterviewResultScreenState
                   date: widget.interview.date,
                   result: selectedResult,
 
-                  userId: widget.interview.userId, jobAppId:widget.interview.jobAppId , // تحديث النتيجة الجديدة
+                  userId: widget.interview.userId, jobAppId:widget.interview.jobAppId, userName: widget.interview.userName , // تحديث النتيجة الجديدة
 
                 ),
               );

@@ -95,7 +95,18 @@ class _InterviewItemState extends State<InterviewItem> {
                               color: AppColors.darkBlue,
                             ),
                           ),
+
                           const SizedBox(height: 2),
+
+                          Text(
+                            "User Name: ${widget.interviewModel.userName}",
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+
                           Text(
                             "Date: ${widget.interviewModel.date.toLocal().toString().split(' ')[0]}",
                             style: TextStyle(

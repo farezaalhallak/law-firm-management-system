@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
 import '../../constant.dart';
@@ -10,34 +11,60 @@ class HiringRequestsServices {
       String type,
       String description,
       ) async {
+
     var headers = {
       'Accept': 'application/json',
       'Authorization': 'Bearer $myToken',
     };
-    var request =
-    http.MultipartRequest('POST', Uri.parse('${myUrl}hiring-requests'));
-    request.fields.addAll({
-      'jopTitle': jopTitle,
-      'type': type,
-      'description': description,
-    });
 
-    request.headers.addAll(headers);
+    if (kIsWeb) {
+      // استخدام http.post للويب
+      var body = {
+        'jopTitle': jopTitle,
+        'type': type,
+        'description': description,
+      };
+      var response = await http.post(
+        Uri.parse('${myUrl}hiring-requests'),
+        headers: headers,
+        body: body,
+      );
+      var jsonResponse = json.decode(response.body);
+      print(jsonResponse);
 
-    var streamedResponse = await request.send();
-
-    var response = await http.Response.fromStream(streamedResponse);
-    var jsonResponse = json.decode(response.body);
-    print(jsonResponse);
-
-    if (response.statusCode == 200) {
-      if (jsonResponse['status'] == 'success') {
-        return jsonResponse['message'];
+      if (response.statusCode == 200) {
+        if (jsonResponse['status'] == 'success') {
+          return jsonResponse['message'];
+        } else {
+          return 'failed: ${jsonResponse['message']}';
+        }
       } else {
-        return 'failed: ${jsonResponse['message']}';
+        return 'failed: ${response.statusCode} - ${response.reasonPhrase}';
       }
     } else {
-      return 'failed: ${response.statusCode} - ${response.reasonPhrase}';
+      // استخدام MultipartRequest للأندرويد/آيفون
+      var request = http.MultipartRequest('POST', Uri.parse('${myUrl}hiring-requests'));
+      request.fields.addAll({
+        'jopTitle': jopTitle,
+        'type': type,
+        'description': description,
+      });
+      request.headers.addAll(headers);
+
+      var streamedResponse = await request.send();
+      var response = await http.Response.fromStream(streamedResponse);
+      var jsonResponse = json.decode(response.body);
+      print(jsonResponse);
+
+      if (response.statusCode == 200) {
+        if (jsonResponse['status'] == 'success') {
+          return jsonResponse['message'];
+        } else {
+          return 'failed: ${jsonResponse['message']}';
+        }
+      } else {
+        return 'failed: ${response.statusCode} - ${response.reasonPhrase}';
+      }
     }
   }
 
@@ -48,9 +75,7 @@ class HiringRequestsServices {
       'Content-Type': 'application/json',
     };
 
-    var body = json.encode({
-      'salary': salary,
-    });
+    var body = json.encode({'salary': salary});
 
     var response = await http.post(
       Uri.parse('${myUrl}lawyers/$lawyerId/salary'),
@@ -80,19 +105,26 @@ class HiringRequestsServices {
       'Accept': 'application/json',
       'Authorization': 'Bearer $myToken'
     };
-    var request =
-    http.MultipartRequest('GET', Uri.parse('${myUrl}hiring-requests'));
-    request.headers.addAll(headers);
-    var streamedResponse = await request.send();
-    var response = await http.Response.fromStream(streamedResponse);
+
+    http.Response response;
+
+    if (kIsWeb) {
+      response = await http.get(
+        Uri.parse('${myUrl}hiring-requests'),
+        headers: headers,
+      );
+    } else {
+      var request = http.MultipartRequest('GET', Uri.parse('${myUrl}hiring-requests'));
+      request.headers.addAll(headers);
+      var streamedResponse = await request.send();
+      response = await http.Response.fromStream(streamedResponse);
+    }
+
     var jsonResponse = json.decode(response.body);
     print(jsonResponse);
-    if (response.statusCode == 200) {
-      if (jsonResponse['status'] == 'success') {
-        return jsonResponse['data'];
-      } else {
-        return [];
-      }
+
+    if (response.statusCode == 200 && jsonResponse['status'] == 'success') {
+      return jsonResponse['data'];
     } else {
       return [];
     }
@@ -103,19 +135,26 @@ class HiringRequestsServices {
       'Accept': 'application/json',
       'Authorization': 'Bearer $myToken'
     };
-    var request =
-    http.MultipartRequest('GET', Uri.parse('${myUrl}hiring-requests/published'));
-    request.headers.addAll(headers);
-    var streamedResponse = await request.send();
-    var response = await http.Response.fromStream(streamedResponse);
+
+    http.Response response;
+
+    if (kIsWeb) {
+      response = await http.get(
+        Uri.parse('${myUrl}hiring-requests/published'),
+        headers: headers,
+      );
+    } else {
+      var request = http.MultipartRequest('GET', Uri.parse('${myUrl}hiring-requests/published'));
+      request.headers.addAll(headers);
+      var streamedResponse = await request.send();
+      response = await http.Response.fromStream(streamedResponse);
+    }
+
     var jsonResponse = json.decode(response.body);
     print(jsonResponse);
-    if (response.statusCode == 200) {
-      if (jsonResponse['status'] == 'success') {
-        return jsonResponse['data'];
-      } else {
-        return [];
-      }
+
+    if (response.statusCode == 200 && jsonResponse['status'] == 'success') {
+      return jsonResponse['data'];
     } else {
       return [];
     }
@@ -127,34 +166,51 @@ class HiringRequestsServices {
       'Authorization': 'Bearer $myToken',
     };
 
-    var request = http.MultipartRequest(
-        'GET', Uri.parse('${myUrl}hiring-requests/show/$hiringRequestId'));
-    request.headers.addAll(headers);
+    http.Response response;
 
-    var streamedResponse = await request.send();
-    var response = await http.Response.fromStream(streamedResponse);
+    if (kIsWeb) {
+      response = await http.get(
+        Uri.parse('${myUrl}hiring-requests/show/$hiringRequestId'),
+        headers: headers,
+      );
+    } else {
+      var request = http.MultipartRequest(
+          'GET', Uri.parse('${myUrl}hiring-requests/show/$hiringRequestId'));
+      request.headers.addAll(headers);
+      var streamedResponse = await request.send();
+      response = await http.Response.fromStream(streamedResponse);
+    }
+
     var jsonResponse = json.decode(response.body);
     print(jsonResponse);
 
     if (response.statusCode == 200 && jsonResponse['status'] == 'success') {
-      return jsonResponse['data'];
+      return HiringRequestModel.fromJson(jsonResponse['data']);
     } else {
       throw Exception('Failed to load Hiring Request');
     }
   }
-  Future<String> deleteHiringRequest(int hiringRequestId)async{
+
+  Future<String> deleteHiringRequest(int hiringRequestId) async {
     var headers = {
       'Accept': 'application/json',
       'Authorization': 'Bearer $myToken'
     };
 
-    var request = http.MultipartRequest('DELETE', Uri.parse('${myUrl}hiring-requests/$hiringRequestId'));
+    http.Response response;
 
-    request.headers.addAll(headers);
+    if (kIsWeb) {
+      response = await http.delete(
+        Uri.parse('${myUrl}hiring-requests/$hiringRequestId'),
+        headers: headers,
+      );
+    } else {
+      var request = http.MultipartRequest('DELETE', Uri.parse('${myUrl}hiring-requests/$hiringRequestId'));
+      request.headers.addAll(headers);
+      var streamedResponse = await request.send();
+      response = await http.Response.fromStream(streamedResponse);
+    }
 
-    var streamedResponse = await request.send();
-
-    var response = await http.Response.fromStream(streamedResponse);
     var jsonResponse = json.decode(response.body);
     print(jsonResponse);
 
@@ -167,23 +223,34 @@ class HiringRequestsServices {
     } else {
       return 'failed: ${response.statusCode} - ${response.reasonPhrase}';
     }
-
   }
-  Future<String> updateHiringRequest (String status,int  hiringRequestId)async{
+
+  Future<String> updateHiringRequest(String status, int hiringRequestId) async {
     var headers = {
       'Accept': 'application/json',
       'Authorization': 'Bearer $myToken'
     };
-    var request = http.MultipartRequest('POST', Uri.parse('${myUrl}hiring-requests/status/$hiringRequestId'));
-    request.fields.addAll({
-      'status': status
-    });
 
-    request.headers.addAll(headers);
-    var streamedResponse = await request.send();
-    var response = await http.Response.fromStream(streamedResponse);
+    http.Response response;
+
+    if (kIsWeb) {
+      response = await http.post(
+        Uri.parse('${myUrl}hiring-requests/status/$hiringRequestId'),
+        headers: headers,
+        body: {'status': status},
+      );
+    } else {
+      var request = http.MultipartRequest(
+          'POST', Uri.parse('${myUrl}hiring-requests/status/$hiringRequestId'));
+      request.fields.addAll({'status': status});
+      request.headers.addAll(headers);
+      var streamedResponse = await request.send();
+      response = await http.Response.fromStream(streamedResponse);
+    }
+
     var jsonResponse = json.decode(response.body);
     print(jsonResponse);
+
     if (response.statusCode == 200) {
       if (jsonResponse['status'] == 'success') {
         return jsonResponse['message'];
@@ -193,9 +260,5 @@ class HiringRequestsServices {
     } else {
       return 'failed: ${response.statusCode} - ${response.reasonPhrase}';
     }
-
   }
-
-
-
 }

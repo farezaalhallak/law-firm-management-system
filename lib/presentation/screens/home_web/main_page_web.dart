@@ -27,6 +27,8 @@ import '../all_users_list.dart';
 import '../categories_screen/issue_categories_screen.dart';
 import '../hr_screen/employee_screens/list_employee_screen.dart';
 import '../permission_screen/list_permission_screen.dart';
+import '../report_screen/report_invoices_screen.dart';
+import '../report_screen/report_lawyer.dart';
 import '../role_screen/all_role_screen.dart';
 import '../session_type/list_session_type_screen.dart';
 import 'client_requests_table.dart';
@@ -62,6 +64,7 @@ class _MainScreenState extends State<MainScreen> {
     "Permissions",
     "Session Type",
     "Issue Category",
+    "Report",
   ];
 
   void navigateToPage(int index) {
@@ -109,6 +112,9 @@ class _MainScreenState extends State<MainScreen> {
     create: (context) => CategoriesBloc(),
     child: const  ListIssueCategoriesScreen(),
     );
+        break;
+      case "Report":
+        page = ReportLawyerScreen();
         break;
 
       default:
@@ -266,45 +272,28 @@ class _MainScreenState extends State<MainScreen> {
             const SizedBox(height: 20),
             BlocProvider(
               create: (_) => IssueRequestsBloc()..add(GetAllIssueRequestsEvent()),
-              child: Container(
-                height: 400, // ارتفاع مناسب لقائمة النشاطات
-                padding: const EdgeInsets.all(12), // مسافة داخلية
-                decoration: BoxDecoration(
-                  color: AppColors.scaffold,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.2),
-                      spreadRadius: 2,
-                      blurRadius: 5,
-                      offset: const Offset(0, 3), // موضع الظل
-                    ),
-                  ],
-                ),
-                child: BlocBuilder<IssueRequestsBloc, IssueRequestsState>(
-                  builder: (context, state) {
-                    if (state is IssueRequestsLoading) {
-                      return const Center(child: CircularProgressIndicator());
-                    } else if (state is IssueRequestsFail) {
-                      return Center(child: Text(state.errmsg));
-                    } else if (state is IssueRequestsListLoaded) {
-                      // هنا ممكن تعرض آخر 3 عناصر فقط
-                      final lastThree = state.issueRequestsList.length >= 3
-                          ? state.issueRequestsList.sublist(
-                          state.issueRequestsList.length - 3,
-                          state.issueRequestsList.length)
-                          : state.issueRequestsList;
+              child: BlocBuilder<IssueRequestsBloc, IssueRequestsState>(
+                builder: (context, state) {
+                  if (state is IssueRequestsLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (state is IssueRequestsFail) {
+                    return Center(child: Text(state.errmsg));
+                  } else if (state is IssueRequestsListLoaded) {
+                    // عرض آخر 3 عناصر فقط
+                    final lastThree = state.issueRequestsList.length >= 3
+                        ? state.issueRequestsList.sublist(
+                        state.issueRequestsList.length - 3,
+                        state.issueRequestsList.length)
+                        : state.issueRequestsList;
 
-                      return IssueRequestActivityList(
-                        requests: lastThree,
-                      );
-                    }
-                    return const SizedBox();
-                  },
-                ),
+                    return IssueRequestActivityList(
+                      requests: lastThree,
+                    );
+                  }
+                  return const SizedBox();
+                },
               ),
             ),
-
             const SizedBox(height: 20),
             tablesSection(),
           ],

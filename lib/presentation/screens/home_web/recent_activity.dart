@@ -25,6 +25,11 @@ class IssueRequestActivityList extends StatelessWidget {
     }
   }
 
+  Color getColorForRequest(int index) {
+    final colors = [Colors.blue, Colors.red, Colors.orange, Colors.purple, Colors.green];
+    return colors[index % colors.length];
+  }
+
   @override
   Widget build(BuildContext context) {
     if (requests.isEmpty) {
@@ -36,100 +41,53 @@ class IssueRequestActivityList extends StatelessWidget {
         ? requests
         : requests.sublist(requests.length - 3);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-          child: Text(
-            "Latest Issue Requests",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-            ),
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min, // Container يتوسع حسب المحتوى
+        children: [
+          const Text(
+            'Latest Issue Requests',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
-        ),
-        Expanded(
-          child: ListView.separated(
-            itemCount: lastRequests.length,
-            separatorBuilder: (context, index) => const Divider(
-              color: Colors.grey, // لون الخط الفاصل
-              thickness: 0.7,     // سماكة الخط
-              height: 20,         // المسافة بين العناصر
-            ),
-            itemBuilder: (context, index) {
-              final request = lastRequests[index];
-              return InkWell(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => BlocProvider.value(
-                        value: BlocProvider.of<IssueRequestsBloc>(context),
-                        child: IssueRequestDetailsScreen(
-                          userModel: request.userModel,
-                          issueRequest: request,
-                        ),
+          const SizedBox(height: 10),
+          ...lastRequests.asMap().entries.map((entry) {
+            int index = entry.key;
+            IssueRequestModel request = entry.value;
+            return ListTile(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => BlocProvider.value(
+                      value: BlocProvider.of<IssueRequestsBloc>(context),
+                      child: IssueRequestDetailsScreen(
+                        userModel: request.userModel,
+                        issueRequest: request,
                       ),
                     ),
-                  );
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CircleAvatar(
-                        radius: 24,
-                        backgroundColor: Colors.grey.shade400,
-                        child: const Icon(
-                          Icons.person,
-                          color: Colors.white,
-                          size: 26,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              request.userModel.name,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              request.description,
-                              style: const TextStyle(
-                                color: Colors.grey,
-                                fontSize: 13,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Align(
-                              alignment: Alignment.bottomRight,
-                              child: Text(
-                                formatDate(request.createdAt),
-                                style: const TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
                   ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
+                );
+              },
+              leading: CircleAvatar(
+                backgroundColor: getColorForRequest(index),
+                child: const Icon(Icons.person, color: Colors.white),
+              ),
+              title: Text(request.userModel.name),
+              subtitle: Text(request.description),
+              trailing: Text(
+                formatDate(request.createdAt),
+                style: const TextStyle(color: Colors.grey, fontSize: 12),
+              ),
+            );
+          }).toList(),
+        ],
+      ),
     );
   }
 }

@@ -49,10 +49,17 @@ class _UpdateInterviewScreenState extends State<UpdateInterviewScreen> {
       lastDate: DateTime(2100),
     );
 
-    if (picked != null && picked != selectedDate) {
+    if (picked != null) {
       setState(() {
         selectedDate = picked;
-        _dateController.text = DateFormat('yyyy-MM-dd').format(picked);
+        _dateController.value = TextEditingValue(
+          text: DateFormat('yyyy-MM-dd').format(picked),
+          selection: TextSelection.fromPosition(
+            TextPosition(
+              offset: DateFormat('yyyy-MM-dd').format(picked).length,
+            ),
+          ),
+        );
       });
     }
   }
@@ -79,15 +86,15 @@ class _UpdateInterviewScreenState extends State<UpdateInterviewScreen> {
 
               Navigator.pop(
                 context,
-                  InterviewModel(
-                    id: widget.interview.id,
-                    jobAppId: widget.interview.jobAppId,
-                    userId: widget.interview.userId,
-                    result: '', // أو القيمة الجديدة اللي بدك تحفظها
-                    date: selectedDate, // التاريخ الجديد
-                    note: widget.interview.note, // إذا عندك ملاحظات
-                  )
-
+                InterviewModel(
+                  id: widget.interview.id,
+                  jobAppId: widget.interview.jobAppId,
+                  userId: widget.interview.userId,
+                  result: widget.interview.result,
+                  date: selectedDate,
+                  note: widget.interview.note,
+                  userName: widget.interview.userName,
+                ),
               );
             } else if (state is InterviewFail) {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -104,10 +111,7 @@ class _UpdateInterviewScreenState extends State<UpdateInterviewScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      'Interview ID: ${widget.interview.id}',
-                      style: const TextStyle(fontSize: 16),
-                    ),
+
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _dateController,

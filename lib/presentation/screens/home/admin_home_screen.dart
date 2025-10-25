@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../blocs/Consultation_Request_bloc/consultation_request_bloc.dart';
+import '../../../blocs/ai_chat_bloc/ai_chat_bloc.dart';
 import '../../../blocs/categories/categories_bloc.dart';
 import '../../../blocs/common_consultation_bloc/common _consultation_bloc.dart';
 import '../../../blocs/complaints_bloc/complaint_bloc.dart';
@@ -181,21 +182,8 @@ class AdminHomeScreen extends StatelessWidget {
           );
         },
       },
-      {
-        'title': 'All required decoument ',
-        'icon': Icons.group,
-        'onTap': () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => BlocProvider(
-                create: (_) => RequiredDocumentsBloc(),
-                child: const ListRequiredDocumentsScreen(),
-              ),
-            ),
-          );
-        },
-      },
+
+
       {
         'title': 'All session type ',
         'icon': Icons.group,
@@ -233,9 +221,13 @@ class AdminHomeScreen extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => const ChatWithAi(),
+              builder: (_) => BlocProvider(
+                create: (context) => AiChatBloc(),
+                child: const ChatWithAi(),
+              ),
             ),
           );
+
         },
       },
       {

@@ -71,4 +71,35 @@ class PayrollServices {
     }
   }
 
+  Future<String> deletePayroll(int payrollId) async {
+    try {
+      var url = Uri.parse('${myUrl}payrolls/$payrollId');
+
+
+      http.Response response;
+
+      if (kIsWeb) {
+        var request = http.Request('DELETE', url);
+        request.headers.addAll(headers);
+        var streamedResponse = await request.send();
+        response = await http.Response.fromStream(streamedResponse);
+      } else {
+        var request = http.Request('DELETE', url);
+        request.headers.addAll(headers);
+        var streamedResponse = await request.send();
+        response = await http.Response.fromStream(streamedResponse);
+      }
+
+      var jsonResponse = json.decode(response.body);
+      print(jsonResponse);
+
+      if (response.statusCode == 200 && jsonResponse['status'] == 'success') {
+        return jsonResponse['message'];
+      } else {
+        return 'failed: ${jsonResponse['message']}';
+      }
+    } catch (e) {
+      return 'Error in deleteSessionType: $e';
+    }
+  }
 }

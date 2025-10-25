@@ -79,7 +79,6 @@ class InterviewServices {
       );
       request.fields.addAll({
         'date': date,
-
       });
       request.headers.addAll(baseHeaders);
 
@@ -136,6 +135,7 @@ class InterviewServices {
       return 'Error in updateInterview: $e';
     }
   }
+
   Future<String> updateInterviewResult(int interviewId,String result) async {
     try {
       var url = Uri.parse('${myUrl}interviews/result/$interviewId');

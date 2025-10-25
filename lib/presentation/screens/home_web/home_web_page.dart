@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:law/blocs/invoices_bloc/invoices_bloc.dart';
 import 'package:law/blocs/salary_adjustments_bloc/salary_adjustments_bloc.dart';
 import 'package:law/presentation/screens/all_users_list.dart';
+import 'package:law/presentation/screens/invoice_screen/list_invoice_screen.dart';
 import 'package:law/presentation/screens/salary_adjustments_screen/all_salary_adjustments_screen.dart';
  
 import '../../../blocs/complaints_bloc/complaint_bloc.dart';
@@ -12,12 +14,14 @@ import '../../../blocs/delegations_bloc/delegations_bloc.dart';
 import '../../../blocs/employee_bloc/employee_bloc.dart';
 import '../../../blocs/expenses_bloc/expenses_bloc.dart';
 import '../../../blocs/furlough_request_bloc/furlough_request_bloc.dart';
+import '../../../blocs/hiring_requests/hiring_requests_block.dart';
 import '../../../blocs/issue_bloc/issues_bloc.dart';
 
 import '../../../blocs/issue_requests_bloc/issue_requests_bloc.dart';
 import '../../../blocs/lawyer_bloc/lawyer_bloc.dart';
 import '../../../blocs/legal_books_bloc/legal_books_bloc.dart';
 import '../../../blocs/legal_news_bloc/legal_news_bloc.dart';
+import '../../../blocs/payroll_bloc/payroll_bloc.dart';
 import '../../../blocs/permission_bloc/permission_bloc.dart';
 import '../../../blocs/required_document_bloc/required_document_bloc.dart';
 import '../../../blocs/role_bloc/role_bloc.dart';
@@ -36,10 +40,12 @@ import '../expenses_screen/expenses_list_screen.dart';
 import '../furloughs/list_furloughs_screen.dart';
 import '../home_web/main_page_web.dart';
 import '../hr_screen/employee_screens/list_employee_screen.dart';
+import '../hr_screen/hiring_request/list_hiring_requests_screen.dart';
 import '../issue_request/list_issue_requests_screen.dart';
 import '../legal_books_screen/logal_book_list.dart';
 import '../legal_news_screen/list_legal_news_screen.dart';
 import '../permission_screen/list_permission_screen.dart';
+import '../pyroll_screen/all_payroll_screen.dart';
 import '../report_screen/report_invoices_screen.dart';
 import '../required_documents/list_required_document_screen.dart';
 import '../role_screen/all_role_screen.dart';
@@ -80,10 +86,7 @@ class _HomeWebPageState extends State<HomeWebPage> {
       child: const  ListFurloughsScreen(),
     ),
 
-    BlocProvider(
-      create: (context) => RequiredDocumentsBloc(),
-      child: const  ListRequiredDocumentsScreen(),
-    ),
+
     BlocProvider(
       create: (context) => ConsultationRequestBloc(),
       child: const  AllConsultationRequestsPage(),
@@ -94,7 +97,10 @@ class _HomeWebPageState extends State<HomeWebPage> {
       child: const  ListCommonConsultationsScreen(),
     ),
 
-    const ReportInvoicesScreen(),
+    BlocProvider(
+      create: (context) => PayrollBloc(),
+      child: const  ListPayrollsScreen(),
+    ),
     const ChatWithAi(),
   BlocProvider(
   create: (context) => ExpenseBloc(),
@@ -114,6 +120,12 @@ class _HomeWebPageState extends State<HomeWebPage> {
   create: (context) => ComplaintBloc(),
   child: const ListComplaintsScreen(),
   ),
+
+    // BlocProvider(
+    //   create: (context) => InvoiceBloc(),
+    //   child: const ListInvoicesScreen(),
+    // ),
+
 
 
   ];

@@ -12,7 +12,7 @@ class ConsultationModel {
 
   factory ConsultationModel.fromJson(data) {
     return ConsultationModel(
-      id: data['id'],
+      id: data['id']?? 0,
       resault: data['resault'],
       lawyerId: data['lawyer_id'],
       consultationrRequestId: data['consultation_req_id'],

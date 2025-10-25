@@ -32,15 +32,16 @@ class _CustomDrawerWebState extends State<CustomDrawerWeb> {
       {'icon': Icons.group, 'title': tr('delegations')},
       {'icon': Icons.request_page_outlined, 'title': tr('issue_request')},
       {'icon': Icons.beach_access_outlined, 'title': tr('furloughs')},
-      {'icon': Icons.assignment_turned_in_outlined, 'title': tr('required_documents')},
       {'icon': Icons.forum_outlined, 'title': tr('consultation_requests')},
       {'icon': Icons.question_answer_rounded, 'title': tr('common_consultation')},
-      {'icon': Icons.report, 'title': tr('report')},
+      {'icon': Icons.report, 'title': tr('payroll')},
       {'icon': Icons.smart_toy, 'title': tr('ai_chat')},
       {'icon': Icons.money, 'title': tr('expenses')},
       {'icon': Icons.newspaper, 'title': tr('legal_books')},
       {'icon': Icons.newspaper, 'title': tr('legal_news')},
       {'icon': Icons.feedback, 'title': tr('complaints')},
+
+
     ];
 
     return Container(
